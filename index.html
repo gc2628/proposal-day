@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Proposal Day 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a1a3f, #4b0f1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Pacifico', cursive;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  min-height: 100vh;
+  background: #fff5f7;
+  padding: 26px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+h1 {
+  color: #8b0000;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #2c2c54;
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 120px;
+}
+
+button {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  font-family: 'Pacifico', cursive;
+  cursor: pointer;
+}
+
+#yes {
+  background: linear-gradient(135deg, #b11226, #ff4d6d);
+  color: #ffffff;
+}
+
+#no {
+  background: #e8c2c8;
+  color: #6b0f1a;
+  position: absolute;
+  left: 20px;
+  top: 70px;
+}
+
+#surprise {
+  display: none;
+  margin-top: 22px;
+  animation: fadeIn 0.9s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.bouquet {
+  width: 210px;
+  max-width: 80%;
+  margin: 16px auto;
+}
+
+/* Chorus handwritten line */
+#loveLine {
+  display: none;
+  margin-top: 20px;
+  font-size: 22px;
+  color: #8b0000;
+  animation: softFade 2s ease forwards;
+}
+
+@keyframes softFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Proposal Day 🌷</h1>
+  <p>Krithu,<br>will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yes">YES(ponn pola nokaam njn time oke edth mathi nmk) 😗</button>
+    <button id="no">NO(onuda aloiko please😗) 🙃</button>
+  </div>
+
+  <div id="surprise">
+    <img class="bouquet"
+      src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif"
+      alt="Tulip Bouquet">
+    <p>YES prnja enta koch🥹💗</p>
+
+    <div id="loveLine">
+      I choose you — today, tomorrow, always.
+    </div>
+  </div>
+</div>
+
+<!-- Song -->
+<audio id="songYes" src="azhagiye.mp3"></audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const surprise = document.getElementById("surprise");
+const loveLine = document.getElementById("loveLine");
+const songYes = document.getElementById("songYes");
+
+// NO button runs away
+noBtn.onclick = () => {
+  noBtn.style.left = Math.random() * 240 + "px";
+  noBtn.style.top = Math.random() * 90 + "px";
+};
+
+// YES → play song + timed chorus line
+yesBtn.onclick = () => {
+  document.querySelector(".buttons").style.display = "none";
+  surprise.style.display = "block";
+
+  songYes.currentTime = 0;
+  songYes.volume = 0.9;
+  songYes.play().catch(() => {});
+
+  // Show handwritten line at chorus (~23s)
+  setTimeout(() => {
+    loveLine.style.display = "block";
+  }, 23000);
+};
+</script>
+
+</body>
+</html>
